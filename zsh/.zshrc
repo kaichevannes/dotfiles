@@ -131,10 +131,10 @@ alias vim='nvim'
 alias lg='lazygit'
 alias v='vim .'
 alias ls="eza"
-alias tshb="tsh --proxy=yellow-surf.beams.sh"
+alias tshb="tsh --proxy=old-surf.beams.sh"
 
 # Connect to the only Beam, or create one from the dev Phase when none exist.
-beam() {
+beams() {
   local id
   id=$(tshb beams ls --format json | jq -er '
     if length == 0 then "CREATE"
@@ -144,7 +144,7 @@ beam() {
   ') || return
 
   if [ "$id" = "CREATE" ]; then
-    tsh --proxy=yellow-surf.beams.sh phase edit dev
+    tshb phase edit dev
   else
     tshb beams ssh "$id"
   fi
